@@ -1,0 +1,145 @@
+---
+// No props — static section
+---
+
+<section
+  class="relative py-32 border-t border-[rgba(245,245,245,0.06)]"
+  aria-labelledby="about-title"
+>
+  <div class="max-w-[1120px] mx-auto px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: copy -->
+      <div>
+        <p class="text-xs font-bold tracking-label uppercase text-brand-blue mb-3 reveal">
+          About Slixk
+        </p>
+        <h2
+          id="about-title"
+          class="text-[clamp(2rem,4vw,3rem)] font-black leading-[1.08] tracking-[-0.02em] text-white mb-6 reveal"
+          style="--reveal-delay: 50ms"
+        >
+          Built Lean.<br />
+          Built to Last.
+        </h2>
+        <p
+          class="text-[rgba(245,245,245,0.55)] leading-relaxed mb-6 reveal"
+          style="--reveal-delay: 100ms"
+        >
+          Slixk Corporation is a bootstrapped multi-vertical company founded in 2026.
+          We build the digital products businesses need to exist and grow online — custom
+          websites, SaaS products, and AI-powered automation, all under one roof.
+        </p>
+        <p
+          class="text-[rgba(245,245,245,0.55)] leading-relaxed mb-10 reveal"
+          style="--reveal-delay: 150ms"
+        >
+          No agencies with 40 people on a Zoom call. No bloated retainers.
+          We move fast, build clean, and stay in it with you until the product ships right.
+        </p>
+
+        <!-- Principles -->
+        <div class="space-y-4 reveal" style="--reveal-delay: 200ms">
+          {[
+            {
+              label: 'Client-First Builds',
+              desc: 'Every project is scoped around what you actually need — not upsold into complexity.',
+            },
+            {
+              label: 'Zero VC Dilution',
+              desc: 'Bootstrapped by design. We answer to clients, not investors.',
+            },
+            {
+              label: 'Two Verticals, One Standard',
+              desc: 'Slixk Tech builds your web presence. Slixk AI automates your operations. Same quality across both.',
+            },
+          ].map(({ label, desc }) => (
+            <div class="flex gap-4">
+              <div class="w-1 rounded-full bg-brand-blue shrink-0 mt-1.5" aria-hidden="true"></div>
+              <div>
+                <p class="text-sm font-bold text-white mb-0.5">{label}</p>
+                <p class="text-sm text-[rgba(245,245,245,0.50)]">{desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-10 reveal" style="--reveal-delay: 250ms">
+          <a
+            href="/story"
+            class={[
+              'inline-flex items-center gap-2',
+              'text-base font-semibold text-white bg-[rgba(245,245,245,0.06)]',
+              'px-6 py-3 rounded-lg border border-[rgba(245,245,245,0.10)]',
+              'transition-all duration-160 ease-out-expo',
+              'hover:bg-[rgba(245,245,245,0.10)] hover:border-[rgba(245,245,245,0.20)] hover:-translate-y-0.5',
+              'active:translate-y-0',
+            ].join(' ')}
+          >
+            Read Our Story
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2.5 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: image panel -->
+      <div class="reveal" style="--reveal-delay: 100ms">
+        <div class="rounded-2xl border border-[rgba(245,245,245,0.06)] overflow-hidden relative" style="min-height: 480px;">
+
+          <!-- Circuit board photo -->
+          <img
+            src="/about-bg.jpg"
+            alt="Circuit board with neon lighting"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+            loading="lazy"
+            decoding="async"
+          />
+
+          <!-- Dark overlay so metrics sit on top legibly -->
+          <div class="absolute inset-0" style="background: linear-gradient(135deg, rgba(10,10,10,0.15) 0%, rgba(10,10,10,0.60) 60%, rgba(10,10,10,0.85) 100%);"></div>
+
+          <!-- Metrics content -->
+          <div class="relative z-10 p-8 h-full flex flex-col justify-between" style="min-height: 480px;">
+
+          <p class="text-xs font-bold tracking-label uppercase text-[rgba(245,245,245,0.35)] mb-6">
+            Company Snapshot · 2026
+          </p>
+
+          <div class="grid grid-cols-2 gap-6 mb-8">
+            {[
+              { value: '2', label: 'Active Verticals' },
+              { value: '2026', label: 'Founded' },
+              { value: '$500B+', label: 'Tech & SaaS TAM' },
+              { value: '$4.5B+', label: 'AI Tools Market' },
+            ].map(({ value, label }) => (
+              <div>
+                <div class="text-[1.75rem] font-black text-white leading-none tracking-[-0.02em] mb-1">
+                  {value}
+                </div>
+                <div class="text-xs text-[rgba(245,245,245,0.40)]">{label}</div>
+              </div>
+            ))}
+          </div>
+
+          <div class="border-t border-[rgba(245,245,245,0.06)] pt-6 space-y-3">
+            {[
+              { label: 'Headquarters', value: 'Remote-first' },
+              { label: 'Model', value: 'Bootstrapped / Zero VC' },
+              { label: 'Stack', value: 'Astro · Svelte · Go · Cloudflare' },
+            ].map(({ label, value }) => (
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-[rgba(245,245,245,0.35)]">{label}</span>
+                <span class="text-xs font-semibold text-[rgba(245,245,245,0.70)]">{value}</span>
+              </div>
+            ))}
+          </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

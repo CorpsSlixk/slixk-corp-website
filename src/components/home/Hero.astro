@@ -1,0 +1,406 @@
+---
+// No props — static section
+---
+
+<section
+  class="relative min-h-screen flex items-center pt-nav overflow-hidden"
+  style="background-image: url('/hero-bg.jpg'); background-size: cover; background-position: center top;"
+  aria-labelledby="hero-title"
+>
+  <!-- Dark scrim — keeps text readable over the photo -->
+  <div
+    class="absolute inset-0 pointer-events-none"
+    style="z-index: 0; background: linear-gradient(to bottom, rgba(10,10,10,0.72) 0%, rgba(10,10,10,0.55) 50%, rgba(10,10,10,0.82) 100%);"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Quantum Veil — transparent canvas, streams overlay the photo -->
+  <canvas
+    id="quantum-veil"
+    class="absolute inset-0 w-full h-full pointer-events-none"
+    style="z-index: 1;"
+    aria-hidden="true"
+  ></canvas>
+
+  <!-- Dot-grid background (overlays the canvas) -->
+  <div class="hero-grid absolute inset-0 pointer-events-none" style="z-index: 2;" aria-hidden="true"></div>
+
+  <!-- Blue glow orb — glass accent #1 -->
+  <div
+    class="glass-orb absolute -top-32 left-1/2 -translate-x-1/2 w-[600px] h-[600px] opacity-100"
+    style="z-index: 2;"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative max-w-[1120px] mx-auto px-8 py-32" style="z-index: 10;">
+
+    <!-- Eyebrow -->
+    <div class="inline-flex items-center gap-2 mb-8 reveal">
+      <span class="w-1.5 h-1.5 rounded-full bg-brand-blue animate-pulse-dot" aria-hidden="true"></span>
+      <span class="text-xs font-bold tracking-label uppercase text-brand-blue">
+        Est. 2026 · Multi-Vertical Brand
+      </span>
+    </div>
+
+    <!-- Headline -->
+    <h1
+      id="hero-title"
+      class="text-[clamp(2.75rem,7vw,5rem)] font-black leading-[1.04] tracking-[-0.02em] text-white mb-8 reveal"
+      style="--reveal-delay: 50ms"
+    >
+      Innovation<br />
+      Across <span class="text-brand-blue">Frontiers.</span>
+    </h1>
+
+    <!-- Subtitle -->
+    <p
+      class="text-xl text-[rgba(245,245,245,0.55)] leading-relaxed max-w-[540px] mb-12 reveal"
+      style="--reveal-delay: 100ms"
+    >
+      One brand. Two verticals. All roads lead back to Slixk.
+    </p>
+
+    <!-- CTAs -->
+    <div class="flex flex-wrap items-center gap-4 mb-16 reveal" style="--reveal-delay: 150ms">
+      <a
+        href="/pricing"
+        class={[
+          'group inline-flex items-center gap-2',
+          'text-base font-semibold text-white bg-brand-blue',
+          'px-6 py-3 rounded-lg tracking-[0.01em]',
+          'transition-all duration-160 ease-out-expo',
+          'hover:bg-[#2280ff] hover:shadow-[0_0_28px_rgba(21,117,255,0.35)] hover:-translate-y-0.5',
+          'active:translate-y-0',
+        ].join(' ')}
+      >
+        Get Started
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"
+          class="transition-transform duration-160 group-hover:translate-x-0.5">
+          <path d="M3 9h12M10 4l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <a
+        href="/story"
+        class={[
+          'inline-flex items-center gap-2',
+          'text-base font-semibold text-[rgba(245,245,245,0.70)]',
+          'px-6 py-3 rounded-lg border border-[rgba(245,245,245,0.10)]',
+          'transition-all duration-160 ease-out-expo',
+          'hover:bg-[rgba(245,245,245,0.06)] hover:text-brand-off-white hover:border-[rgba(245,245,245,0.20)] hover:-translate-y-0.5',
+          'active:translate-y-0',
+        ].join(' ')}
+      >
+        Our Story
+      </a>
+    </div>
+
+    <!-- Stats bar -->
+    <div
+      class="flex flex-wrap gap-12 pt-12 border-t border-[rgba(245,245,245,0.06)] reveal"
+      style="--reveal-delay: 200ms"
+      aria-label="Key metrics"
+    >
+      <div>
+        <div class="text-[2rem] font-black text-white leading-none tracking-[-0.02em]">2</div>
+        <div class="text-sm text-[rgba(245,245,245,0.45)] mt-1">Active Verticals</div>
+      </div>
+      <div>
+        <div class="text-[2rem] font-black text-white leading-none tracking-[-0.02em]">$500B+</div>
+        <div class="text-sm text-[rgba(245,245,245,0.45)] mt-1">Tech &amp; SaaS TAM</div>
+      </div>
+      <div>
+        <div class="text-[2rem] font-black text-white leading-none tracking-[-0.02em]">$4.5B+</div>
+        <div class="text-sm text-[rgba(245,245,245,0.45)] mt-1">AI Tools Market</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+(function () {
+  const canvas = document.getElementById('quantum-veil') as HTMLCanvasElement | null;
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  // ── Config ────────────────────────────────────────────────────
+  const DPR    = Math.min(window.devicePixelRatio || 1, 2);
+  const BLUE   = '21,117,255';   // #1575FF — Slixk Tech
+  const ORANGE = '255,85,51';    // #FF5533 — Slixk AI
+
+  let W = 0, H = 0;
+  let raf: number | null = null;
+
+  // ── Resize ───────────────────────────────────────────────────
+  function resize() {
+    const rect = (canvas!.parentElement as HTMLElement).getBoundingClientRect();
+    W = rect.width;
+    H = rect.height;
+    canvas!.width  = W * DPR;
+    canvas!.height = H * DPR;
+    canvas!.style.width  = W + 'px';
+    canvas!.style.height = H + 'px';
+    ctx!.scale(DPR, DPR);
+    buildPools();
+  }
+
+  // ── Grain texture (256×256 tile, built once per resize) ───────
+  let grainTile: HTMLCanvasElement | null = null;
+  function buildGrain() {
+    grainTile = document.createElement('canvas');
+    grainTile.width  = 256;
+    grainTile.height = 256;
+    const gc = grainTile.getContext('2d')!;
+    const id = gc.createImageData(256, 256);
+    for (let i = 0; i < id.data.length; i += 4) {
+      const v = Math.random() * 12;
+      id.data[i] = v; id.data[i+1] = v; id.data[i+2] = v;
+      id.data[i+3] = 22;   // very faint
+    }
+    gc.putImageData(id, 0, 0);
+  }
+  buildGrain();
+
+  // ── Data stream (upward-flowing light lines) ──────────────────
+  interface IStream {
+    x: number; y: number; speed: number;
+    len: number; alpha: number; thick: number;
+    color: string;
+    branch: boolean; bOff: number; bLen: number; bDir: number;
+    update(): void;
+    draw(ctx: CanvasRenderingContext2D): void;
+  }
+
+  function makeStream(side: 'left' | 'right', yStart?: number): IStream {
+    const color = side === 'left' ? BLUE : ORANGE;
+    const x     = side === 'left'
+      ? W * 0.02  + Math.random() * W * 0.28
+      : W * 0.68  + Math.random() * W * 0.30;
+    const len   = 70 + Math.random() * 150;
+    const y     = yStart !== undefined ? yStart : H + Math.random() * H * 0.6;
+
+    return {
+      x, y, color,
+      speed : 0.25 + Math.random() * 0.75,
+      len,
+      alpha : 0.05 + Math.random() * 0.20,
+      thick : 0.4  + Math.random() * 1.1,
+      branch: Math.random() > 0.45,
+      bOff  : Math.random() * len,
+      bLen  : 10 + Math.random() * 35,
+      bDir  : Math.random() > 0.5 ? 1 : -1,
+
+      update() {
+        this.y -= this.speed;
+        if (this.y + this.len < -20) {
+          // Reset at bottom with fresh x inside the same column
+          this.x     = side === 'left'
+            ? W * 0.02 + Math.random() * W * 0.28
+            : W * 0.68 + Math.random() * W * 0.30;
+          this.y     = H + Math.random() * 60;
+          this.len   = 70 + Math.random() * 150;
+          this.speed = 0.25 + Math.random() * 0.75;
+          this.alpha = 0.05 + Math.random() * 0.20;
+          this.thick = 0.4  + Math.random() * 1.1;
+          this.branch= Math.random() > 0.45;
+          this.bOff  = Math.random() * this.len;
+          this.bLen  = 10 + Math.random() * 35;
+          this.bDir  = Math.random() > 0.5 ? 1 : -1;
+        }
+      },
+
+      draw(ctx: CanvasRenderingContext2D) {
+        // Vertical stream with fade-in / fade-out gradient
+        const g = ctx.createLinearGradient(this.x, this.y, this.x, this.y - this.len);
+        g.addColorStop(0,    `rgba(${this.color},0)`);
+        g.addColorStop(0.25, `rgba(${this.color},${this.alpha})`);
+        g.addColorStop(0.75, `rgba(${this.color},${this.alpha})`);
+        g.addColorStop(1,    `rgba(${this.color},0)`);
+
+        ctx.beginPath();
+        ctx.moveTo(this.x, this.y);
+        ctx.lineTo(this.x, this.y - this.len);
+        ctx.strokeStyle = g;
+        ctx.lineWidth   = this.thick;
+        ctx.stroke();
+
+        // Circuit branch
+        if (this.branch) {
+          const by = this.y - this.bOff;
+          if (by > 0 && by < H) {
+            ctx.beginPath();
+            ctx.moveTo(this.x, by);
+            ctx.lineTo(this.x + this.bLen * this.bDir, by);
+            ctx.strokeStyle = `rgba(${this.color},${this.alpha * 0.5})`;
+            ctx.lineWidth   = this.thick * 0.55;
+            ctx.stroke();
+
+            // Node dot at intersection
+            ctx.beginPath();
+            ctx.arc(this.x, by, 1.2, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(${this.color},${Math.min(this.alpha * 2.5, 0.6)})`;
+            ctx.fill();
+          }
+        }
+      },
+    };
+  }
+
+  // ── Neural node (pulsing dot for AI side) ─────────────────────
+  interface INode {
+    x: number; y: number; r: number;
+    alpha: number; phase: number; speed: number;
+    draw(ctx: CanvasRenderingContext2D, t: number): void;
+  }
+
+  function makeNode(): INode {
+    return {
+      x    : W * 0.68 + Math.random() * W * 0.30,
+      y    : Math.random() * H,
+      r    : 0.8 + Math.random() * 2,
+      alpha: 0.12 + Math.random() * 0.28,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.006 + Math.random() * 0.016,
+
+      draw(ctx: CanvasRenderingContext2D, t: number) {
+        const pulse = 0.5 + 0.5 * Math.sin(t * this.speed + this.phase);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.r * (0.7 + pulse * 0.6), 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${ORANGE},${this.alpha * pulse})`;
+        ctx.fill();
+      },
+    };
+  }
+
+  // ── Particle pools ────────────────────────────────────────────
+  let techStreams: IStream[] = [];
+  let aiStreams:   IStream[] = [];
+  let nodes:       INode[]   = [];
+
+  function buildPools() {
+    const tc = Math.round(W > 900 ? 22 : 12);
+    const ac = Math.round(W > 900 ? 16 : 9);
+    const nc = Math.round(W > 900 ? 18 : 10);
+
+    // Build with staggered y positions so they don't all burst on at once
+    techStreams = Array.from({ length: tc }, (_, i) =>
+      makeStream('left', H - (i / tc) * (H * 1.2)));
+    aiStreams = Array.from({ length: ac }, (_, i) =>
+      makeStream('right', H - (i / ac) * (H * 1.2)));
+    nodes = Array.from({ length: nc }, makeNode);
+  }
+
+  // ── Render loop ───────────────────────────────────────────────
+  let t = 0;
+
+  function frame() {
+    t++;
+
+    // Clear to transparent — photo background shows through
+    ctx!.clearRect(0, 0, W, H);
+
+    // ── 1. Grain noise overlay (light — photo provides texture)
+    if (grainTile) {
+      ctx!.save();
+      ctx!.globalAlpha = 0.12;
+      for (let ty = 0; ty < H; ty += 256) {
+        for (let tx = 0; tx < W; tx += 256) {
+          ctx!.drawImage(grainTile, tx, ty);
+        }
+      }
+      ctx!.restore();
+    }
+
+    // ── 2. Column ambient glow veils (boosted so they cut through the photo)
+    // Left (Tech/Blue)
+    const leftVeil = ctx!.createLinearGradient(0, 0, W * 0.40, 0);
+    leftVeil.addColorStop(0,   `rgba(${BLUE},0.14)`);
+    leftVeil.addColorStop(0.6, `rgba(${BLUE},0.04)`);
+    leftVeil.addColorStop(1,   `rgba(${BLUE},0)`);
+    ctx!.fillStyle = leftVeil;
+    ctx!.fillRect(0, 0, W * 0.40, H);
+
+    // Right (AI/Orange)
+    const rightVeil = ctx!.createLinearGradient(W, 0, W * 0.60, 0);
+    rightVeil.addColorStop(0,   `rgba(${ORANGE},0.12)`);
+    rightVeil.addColorStop(0.6, `rgba(${ORANGE},0.03)`);
+    rightVeil.addColorStop(1,   `rgba(${ORANGE},0)`);
+    ctx!.fillStyle = rightVeil;
+    ctx!.fillRect(W * 0.60, 0, W * 0.40, H);
+
+    // ── 4. Data streams
+    ctx!.lineCap = 'round';
+    techStreams.forEach(s => { s.update(); s.draw(ctx!); });
+    aiStreams.forEach(s   => { s.update(); s.draw(ctx!); });
+
+    // ── 5. Neural nodes + connection lines (AI side only)
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const a = nodes[i], b = nodes[j];
+        const dx = a.x - b.x, dy = a.y - b.y;
+        const d  = Math.sqrt(dx * dx + dy * dy);
+        if (d < 130) {
+          const alpha = (1 - d / 130) * 0.055;
+          ctx!.beginPath();
+          ctx!.moveTo(a.x, a.y);
+          ctx!.lineTo(b.x, b.y);
+          ctx!.strokeStyle = `rgba(${ORANGE},${alpha})`;
+          ctx!.lineWidth   = 0.5;
+          ctx!.stroke();
+        }
+      }
+      nodes[i].draw(ctx!, t);
+    }
+
+    // ── 6. Center vignette — lets the text area breathe
+    //    Darkens the middle so streams don't compete with copy
+    const cx = W * 0.5, cy = H * 0.46;
+    const vignette = ctx!.createRadialGradient(cx, cy, W * 0.05, cx, cy, W * 0.44);
+    vignette.addColorStop(0, 'rgba(10,10,10,0.72)');
+    vignette.addColorStop(1, 'rgba(10,10,10,0)');
+    ctx!.fillStyle = vignette;
+    ctx!.fillRect(0, 0, W, H);
+
+    // ── 7. Top + bottom fade — clean edges
+    const topFade = ctx!.createLinearGradient(0, 0, 0, H * 0.12);
+    topFade.addColorStop(0, 'rgba(10,10,10,0.9)');
+    topFade.addColorStop(1, 'rgba(10,10,10,0)');
+    ctx!.fillStyle = topFade;
+    ctx!.fillRect(0, 0, W, H * 0.12);
+
+    const botFade = ctx!.createLinearGradient(0, H, 0, H * 0.88);
+    botFade.addColorStop(0, 'rgba(10,10,10,0.85)');
+    botFade.addColorStop(1, 'rgba(10,10,10,0)');
+    ctx!.fillStyle = botFade;
+    ctx!.fillRect(0, H * 0.88, W, H * 0.12);
+
+    raf = requestAnimationFrame(frame);
+  }
+
+  // ── Pause when off-screen to save GPU ─────────────────────────
+  const io = new IntersectionObserver(entries => {
+    if (entries[0].isIntersecting) {
+      if (!raf) frame();
+    } else {
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+    }
+  }, { threshold: 0.01 });
+  io.observe(canvas!);
+
+  // ── Handle resize ──────────────────────────────────────────────
+  let resizeTimer: ReturnType<typeof setTimeout>;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => {
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+      resize();
+      // Observer will restart the loop
+      if (canvas!.getBoundingClientRect().height > 0) frame();
+    }, 120);
+  });
+
+  // ── Init ───────────────────────────────────────────────────────
+  resize();
+})();
+</script>

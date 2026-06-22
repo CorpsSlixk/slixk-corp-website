@@ -1,0 +1,142 @@
+---
+interface Props {
+  storyMode?: boolean
+}
+const { storyMode = false } = Astro.props
+const path = Astro.url.pathname
+---
+
+<nav
+  id="nav"
+  class:list={[
+    'fixed top-0 left-0 right-0 z-50 h-nav',
+    'flex items-center',
+    'border-b border-[rgba(245,245,245,0.06)]',
+    'bg-[rgba(10,10,10,0.85)] backdrop-blur-xl',
+    storyMode && 'story-mode',
+  ]}
+  role="navigation"
+  aria-label="Main navigation"
+>
+  <div class="w-full max-w-[1120px] mx-auto px-8 flex items-center justify-between">
+
+    <!-- Wordmark — hidden in story mode -->
+    <a
+      href="/"
+      class:list={[
+        'text-lg font-black tracking-wordmark uppercase text-white',
+        'transition-colors duration-160 hover:text-brand-blue',
+        storyMode && 'opacity-0 pointer-events-none',
+      ]}
+      aria-label="Slixk Corporation home"
+    >
+      SLIXK
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-8" role="menubar">
+      <a
+        href="/"
+        class="nav-link"
+        aria-current={path === '/' ? 'page' : undefined}
+        role="menuitem"
+      >Home</a>
+      <a
+        href="/story"
+        class="nav-link"
+        aria-current={path === '/story' ? 'page' : undefined}
+        role="menuitem"
+      >Our Story</a>
+      <a
+        href="/pricing"
+        class="nav-link"
+        aria-current={path === '/pricing' ? 'page' : undefined}
+        role="menuitem"
+      >Pricing</a>
+      <a
+        href="/pricing"
+        class={[
+          'text-sm font-semibold text-white bg-brand-blue',
+          'px-5 py-2 rounded-lg tracking-[0.02em]',
+          'transition-all duration-160 ease-out-expo',
+          'hover:bg-[#2280ff] hover:shadow-[0_0_20px_rgba(21,117,255,0.35)]',
+          'hover:-translate-y-px active:translate-y-0',
+        ].join(' ')}
+        aria-label="Get started"
+      >Get Started</a>
+    </div>
+
+    <!-- Mobile toggle -->
+    <button
+      id="nav-toggle"
+      class="flex md:hidden flex-col gap-[5px] p-2"
+      aria-label="Toggle navigation"
+      aria-expanded="false"
+      aria-controls="nav-mobile"
+    >
+      <span class="block w-[22px] h-[1.5px] bg-brand-off-white rounded-full transition-all duration-300 ease-out-expo" aria-hidden="true"></span>
+      <span class="block w-[22px] h-[1.5px] bg-brand-off-white rounded-full transition-all duration-300 ease-out-expo" aria-hidden="true"></span>
+      <span class="block w-[22px] h-[1.5px] bg-brand-off-white rounded-full transition-all duration-300 ease-out-expo" aria-hidden="true"></span>
+    </button>
+
+  </div>
+
+  <!-- Mobile menu panel -->
+  <div
+    id="nav-mobile"
+    class={[
+      'hidden md:hidden absolute top-nav left-0 right-0',
+      'flex-col gap-5 px-5 py-6',
+      'bg-[rgba(10,10,10,0.97)] border-b border-[rgba(245,245,245,0.06)]',
+      'backdrop-blur-xl',
+    ].join(' ')}
+    role="menu"
+    aria-hidden="true"
+  >
+    <a href="/"        class="nav-link" role="menuitem">Home</a>
+    <a href="/story"   class="nav-link" role="menuitem">Our Story</a>
+    <a href="/pricing" class="nav-link" role="menuitem">Pricing</a>
+    <a
+      href="/pricing"
+      class="inline-flex text-sm font-semibold text-white bg-brand-blue px-5 py-2.5 rounded-lg w-fit mt-2"
+      role="menuitem"
+    >Get Started</a>
+  </div>
+</nav>
+
+<script>
+  const toggle  = document.getElementById('nav-toggle')!
+  const mobile  = document.getElementById('nav-mobile')!
+
+  toggle.addEventListener('click', () => {
+    const isOpen = mobile.classList.toggle('hidden') === false
+
+    toggle.setAttribute('aria-expanded', String(isOpen))
+    mobile.setAttribute('aria-hidden',   String(!isOpen))
+
+    // Animate hamburger → X
+    const [s1, s2, s3] = toggle.querySelectorAll('span')
+    if (isOpen) {
+      s1.style.transform = 'translateY(6.5px) rotate(45deg)'
+      s2.style.opacity   = '0'
+      s3.style.transform = 'translateY(-6.5px) rotate(-45deg)'
+    } else {
+      s1.style.transform = ''
+      s2.style.opacity   = ''
+      s3.style.transform = ''
+    }
+  })
+
+  // Close on outside click
+  document.addEventListener('click', (e) => {
+    if (!toggle.contains(e.target as Node) && !mobile.contains(e.target as Node)) {
+      mobile.classList.add('hidden')
+      mobile.setAttribute('aria-hidden', 'true')
+      toggle.setAttribute('aria-expanded', 'false')
+      toggle.querySelectorAll('span').forEach((s) => {
+        ;(s as HTMLElement).style.transform = ''
+        ;(s as HTMLElement).style.opacity   = ''
+      })
+    }
+  })
+</script>

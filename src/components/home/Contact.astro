@@ -1,0 +1,38 @@
+---
+// Static shell — ContactForm.svelte handles interaction
+import ContactForm from './ContactForm.svelte'
+---
+
+<section
+  class="relative py-32 border-t border-[rgba(245,245,245,0.06)]"
+  aria-labelledby="contact-title"
+  id="contact"
+>
+  <!-- Faint glow behind form -->
+  <div
+    class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[500px] h-[300px] pointer-events-none"
+    style="background: radial-gradient(ellipse at center, rgba(21,117,255,0.06) 0%, transparent 70%)"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 max-w-[1120px] mx-auto px-8">
+    <div class="max-w-[560px] mx-auto text-center mb-12 reveal">
+      <p class="text-xs font-bold tracking-label uppercase text-brand-blue mb-3">
+        Get In Touch
+      </p>
+      <h2
+        id="contact-title"
+        class="text-[clamp(2rem,4vw,3rem)] font-black leading-[1.08] tracking-[-0.02em] text-white mb-4"
+      >
+        Let's Build Something.
+      </h2>
+      <p class="text-[rgba(245,245,245,0.50)] leading-relaxed">
+        Early access, partnership inquiries, or just want to say hello —
+        we read every message.
+      </p>
+    </div>
+
+    <!-- Svelte island -->
+    <ContactForm client:load />
+  </div>
+</section>

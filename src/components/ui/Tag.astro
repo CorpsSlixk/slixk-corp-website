@@ -1,0 +1,15 @@
+---
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props
+---
+<span class={[
+  'text-xs font-semibold tracking-wide uppercase',
+  'text-[rgba(245,245,245,0.55)] bg-[rgba(245,245,245,0.06)]',
+  'border border-[rgba(245,245,245,0.06)] rounded-full px-3 py-1',
+  'transition-colors duration-160',
+  'group-hover:text-brand-blue group-hover:bg-[rgba(21,117,255,0.12)]',
+  'group-hover:border-[rgba(21,117,255,0.30)]',
+  cls,
+].join(' ')}>
+  <slot />
+</span>

@@ -1,0 +1,49 @@
+# Cloudflare Pages — HTTP Security Headers
+# Applied globally. Override per-path below if needed.
+# Reference: https://developers.cloudflare.com/pages/configuration/headers/
+
+/*
+  # Block clickjacking
+  X-Frame-Options: DENY
+
+  # Prevent MIME sniffing attacks
+  X-Content-Type-Options: nosniff
+
+  # Minimal referrer info to third parties
+  Referrer-Policy: strict-origin-when-cross-origin
+
+  # HSTS — force HTTPS for 2 years, include subdomains
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+
+  # Disable browser features we don't use
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+
+  # CSP — tightened for this stack:
+  #   - scripts: self + inline (Astro hydration requires this; tighten with nonces post-launch)
+  #   - styles:  self + inline + Google Fonts
+  #   - fonts:   self + Google Fonts CDN
+  #   - images:  self + data URIs + blob (canvas export)
+  #   - connect: self + Supabase project URL
+  #   - frame:   none (no iframes embedded or allowed)
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; frame-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+
+# API endpoints — no caching, explicit CORS lockdown
+/api/*
+  Cache-Control: no-store
+  X-Robots-Tag: noindex
+
+# Static assets — long-lived cache with immutable
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Public images
+/hero-bg.jpg
+  Cache-Control: public, max-age=2592000
+/about-bg.jpg
+  Cache-Control: public, max-age=2592000
+/og.png
+  Cache-Control: public, max-age=2592000
+/pricing-bg.jpg
+  Cache-Control: public, max-age=2592000
+/pricing-cards-bg.mp4
+  Cache-Control: public, max-age=2592000

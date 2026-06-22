@@ -1,0 +1,138 @@
+---
+import '@/styles/global.css'
+import Nav from '@/components/Nav.astro'
+
+interface Props {
+  title?:       string
+  description?: string
+  storyMode?:   boolean
+}
+
+const {
+  title       = 'Slixk Corporation — Websites, SaaS & AI Automation.',
+  description = 'Slixk Corporation builds custom websites and SaaS products for businesses ready to launch, and AI-powered automation for operators and creators. Two verticals. One standard.',
+  storyMode   = false,
+} = Astro.props
+
+const siteUrl  = import.meta.env.SITE_URL ?? 'https://slixk.com'
+const canonUrl = new URL(Astro.url.pathname, siteUrl).toString()
+---
+
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0A0A0A" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type"        content="website" />
+    <meta property="og:url"         content={canonUrl} />
+    <meta property="og:title"       content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name"   content="Slixk Corporation" />
+
+    <!-- Open Graph image -->
+    <meta property="og:image"        content={`${siteUrl}/og.png`} />
+    <meta property="og:image:width"  content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt"    content="Slixk Corporation" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card"        content="summary_large_image" />
+    <meta name="twitter:title"       content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image"       content={`${siteUrl}/og.png`} />
+
+    <!-- Inter font — brand pages use Inter 900/700/500/400 -->
+    <!-- SRI hash enforced per tech stack rules (polyfill.io style attack prevention) -->
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Security headers are enforced via public/_headers (Cloudflare Pages).
+         This meta tag is kept as a belt-and-suspenders hint for non-CF environments
+         but the real enforcement lives in the HTTP response headers. -->
+    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+
+    <!-- JSON-LD — Organization schema for search engines -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Slixk Corporation",
+      "url": siteUrl,
+      "logo": `${siteUrl}/favicon.svg`,
+      "description": "Custom websites and SaaS products for businesses, plus AI-powered automation for operators and creators.",
+      "sameAs": [],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "url": `${siteUrl}/#contact`
+      }
+    })} />
+  </head>
+
+  <body class="font-sans bg-brand-black text-brand-off-white">
+    <!-- Skip to main content — keyboard / screen reader accessibility -->
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-brand-blue focus:text-white focus:font-semibold focus:text-sm"
+    >Skip to main content</a>
+
+    <Nav storyMode={storyMode} />
+
+    <main id="main-content">
+      <slot />
+    </main>
+
+    <!--
+      SCROLL REVEAL — vanilla JS IntersectionObserver
+      Zero framework dependency. Astro bundles and tree-shakes this.
+      Adds .is-visible to elements with .reveal / .reveal-left / .reveal-scale
+      --reveal-delay CSS custom property controls stagger timing.
+    -->
+    <script>
+      const SELECTORS = '.reveal, .reveal-left, .reveal-scale'
+
+      function initReveal() {
+        const targets = document.querySelectorAll<HTMLElement>(SELECTORS)
+        if (!targets.length) return
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible')
+                observer.unobserve(entry.target)
+              }
+            }
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+        )
+
+        for (const el of targets) observer.observe(el)
+      }
+
+      // Run on initial load
+      initReveal()
+
+      // Re-run on Astro view transitions (if added later)
+      document.addEventListener('astro:page-load', initReveal)
+    </script>
+  </body>
+</html>

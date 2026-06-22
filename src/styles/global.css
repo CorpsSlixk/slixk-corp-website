@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────
+   SLIXK BRAND DESIGN TOKENS
+   ───────────────────────────────────────────────────────────────── */
+:root {
+  --black:       #0A0A0A;
+  --white:       #FFFFFF;
+  --blue:        #1575FF;
+  --orange:      #FF5533;
+  --off-white:   #F5F5F5;
+
+  --blue-dim:    rgba(21, 117, 255, 0.12);
+  --blue-glow:   rgba(21, 117, 255, 0.25);
+  --blue-border: rgba(21, 117, 255, 0.30);
+  --white-10:    rgba(245, 245, 245, 0.10);
+  --white-06:    rgba(245, 245, 245, 0.06);
+  --white-04:    rgba(245, 245, 245, 0.04);
+  --orange-dim:  rgba(255, 85, 51, 0.12);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out:   cubic-bezier(0.4, 0, 0.2, 1);
+
+  --nav-h: 64px;
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   BASE
+   ───────────────────────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--black);
+    color: var(--off-white);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--blue-dim);
+    color: var(--white);
+  }
+
+  ::-webkit-scrollbar          { width: 4px; }
+  ::-webkit-scrollbar-track    { background: var(--black); }
+  ::-webkit-scrollbar-thumb    { background: var(--white-10); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(245,245,245,0.20); }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   SCROLL REVEAL
+   IntersectionObserver (in Layout.astro script) adds .is-visible
+   --reveal-delay is set as a CSS custom property — not an inline value
+   ───────────────────────────────────────────────────────────────── */
+@layer utilities {
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity  700ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+      transform 700ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+  }
+  .reveal.is-visible  { opacity: 1; transform: none; }
+
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-24px);
+    transition:
+      opacity  700ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+      transform 700ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+  }
+  .reveal-left.is-visible { opacity: 1; transform: none; }
+
+  .reveal-scale {
+    opacity: 0;
+    transform: scale(0.96);
+    transition:
+      opacity  700ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+      transform 700ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+  }
+  .reveal-scale.is-visible { opacity: 1; transform: none; }
+}
+
+/* ─────────────────────────────────────────────────────────────────
+   COMPONENT UTILITIES
+   ───────────────────────────────────────────────────────────────── */
+@layer components {
+  /* Hero dot-grid background */
+  .hero-grid {
+    background-image:
+      linear-gradient(rgba(245,245,245,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,245,245,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+  }
+
+  /* Glass orb accent — max 1–2 per page */
+  .glass-orb {
+    background: radial-gradient(circle, var(--blue-dim) 0%, transparent 70%);
+    border-radius: 9999px;
+    pointer-events: none;
+  }
+  .glass-orb--orange {
+    background: radial-gradient(circle, var(--orange-dim) 0%, transparent 70%);
+  }
+
+  /* Nav link hover underline */
+  .nav-link {
+    position: relative;
+    color: rgba(245,245,245,0.60);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    transition: color 160ms var(--ease-in-out);
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0;
+    width: 0; height: 1px;
+    background: var(--blue);
+    transition: width 300ms var(--ease-out-expo);
+  }
+  .nav-link:hover,
+  .nav-link[aria-current='page'] { color: var(--off-white); }
+  .nav-link:hover::after,
+  .nav-link[aria-current='page']::after { width: 100%; }
+
+  /* Pricing card top-edge glow on hover */
+  .card-glow {
+    position: relative;
+    overflow: hidden;
+  }
+  .card-glow::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--blue), transparent);
+    opacity: 0;
+    transition: opacity 300ms var(--ease-in-out);
+  }
+  .card-glow:hover::before { opacity: 1; }
+}

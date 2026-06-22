@@ -1,0 +1,35 @@
+# Build output
+dist/
+.output/
+.vercel/
+
+# Lockfiles for other package managers (project uses npm)
+bun.lock
+yarn.lock
+pnpm-lock.yaml
+
+# Dependencies
+node_modules/
+
+# Environment — NEVER commit secrets
+.env
+.env.local
+.env.*.local
+.dev.vars
+
+# Astro cache
+.astro/
+
+# Wrangler
+.wrangler/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/settings.json
+.idea/
+
+# Logs
+*.log

@@ -1,0 +1,179 @@
+---
+// No props — static section
+---
+
+<section
+  class="relative py-32 overflow-hidden"
+  aria-labelledby="verticals-title"
+>
+  <div class="max-w-[1120px] mx-auto px-8">
+
+    <!-- Section header -->
+    <div class="mb-16 reveal">
+      <p class="text-xs font-bold tracking-label uppercase text-brand-blue mb-3">
+        Our Verticals
+      </p>
+      <h2
+        id="verticals-title"
+        class="text-[clamp(2rem,4vw,3rem)] font-black leading-[1.08] tracking-[-0.02em] text-white"
+      >
+        Two Divisions.<br />
+        One Mission.
+      </h2>
+    </div>
+
+    <!-- Cards grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+      <!-- Slixk Tech -->
+      <article
+        class="group relative rounded-2xl border border-[rgba(245,245,245,0.06)] bg-[rgba(245,245,245,0.03)] p-8 overflow-hidden reveal card-glow"
+        style="--reveal-delay: 50ms"
+        aria-labelledby="vertical-tech-title"
+      >
+        <!-- Subtle corner glow -->
+        <div
+          class="absolute -top-24 -right-24 w-48 h-48 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          style="background: radial-gradient(circle, rgba(21,117,255,0.15) 0%, transparent 70%)"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Icon -->
+        <div
+          class="w-12 h-12 rounded-xl bg-[rgba(21,117,255,0.12)] border border-[rgba(21,117,255,0.20)] flex items-center justify-center mb-6"
+          aria-hidden="true"
+        >
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="2" y="2" width="8" height="8" rx="1.5" stroke="#1575FF" stroke-width="1.5"/>
+            <rect x="12" y="2" width="8" height="8" rx="1.5" stroke="#1575FF" stroke-width="1.5"/>
+            <rect x="2" y="12" width="8" height="8" rx="1.5" stroke="#1575FF" stroke-width="1.5"/>
+            <path d="M16 12v8M12 16h8" stroke="#1575FF" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <!-- Tag -->
+        <span
+          class="inline-block text-xs font-semibold tracking-wide uppercase text-brand-blue bg-[rgba(21,117,255,0.10)] border border-[rgba(21,117,255,0.20)] rounded-full px-3 py-1 mb-4"
+        >
+          Active · Vertical 01
+        </span>
+
+        <h3
+          id="vertical-tech-title"
+          class="text-2xl font-black text-white tracking-tight mb-3"
+        >
+          Slixk Tech
+        </h3>
+
+        <p class="text-[rgba(245,245,245,0.55)] leading-relaxed mb-6">
+          Custom websites and SaaS products built for businesses and people ready to launch.
+          From polished landing pages to fully custom web applications — we design, build, and ship the digital product you need.
+        </p>
+
+        <!-- Feature list -->
+        <ul class="space-y-2.5 mb-8" aria-label="Slixk Tech features">
+          {[
+            'Custom website & landing page design',
+            'SaaS & web application development',
+            'E-commerce & client portal builds',
+            'Design-to-code, end-to-end delivery',
+          ].map((feature) => (
+            <li class="flex items-start gap-2.5 text-sm text-[rgba(245,245,245,0.65)]">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0 mt-0.5" aria-hidden="true">
+                <circle cx="8" cy="8" r="7" stroke="rgba(21,117,255,0.4)" stroke-width="1"/>
+                <path d="M5 8l2 2 4-4" stroke="#1575FF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              {feature}
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href="/pricing"
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-blue hover:text-white transition-colors duration-160"
+          aria-label="View Slixk Tech pricing"
+        >
+          View Pricing
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </article>
+
+      <!-- Slixk AI -->
+      <article
+        class="group relative rounded-2xl border border-[rgba(245,245,245,0.06)] bg-[rgba(245,245,245,0.03)] p-8 overflow-hidden reveal card-glow"
+        style="--reveal-delay: 100ms"
+        aria-labelledby="vertical-ai-title"
+      >
+        <!-- Subtle corner glow -->
+        <div
+          class="absolute -top-24 -right-24 w-48 h-48 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+          style="background: radial-gradient(circle, rgba(255,85,51,0.12) 0%, transparent 70%)"
+          aria-hidden="true"
+        ></div>
+
+        <!-- Icon -->
+        <div
+          class="w-12 h-12 rounded-xl bg-[rgba(255,85,51,0.10)] border border-[rgba(255,85,51,0.18)] flex items-center justify-center mb-6"
+          aria-hidden="true"
+        >
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11 2C6.03 2 2 6.03 2 11s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9z" stroke="#FF5533" stroke-width="1.5"/>
+            <path d="M8 11c0-1.66 1.34-3 3-3s3 1.34 3 3-1.34 3-3 3" stroke="#FF5533" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="11" cy="11" r="1" fill="#FF5533"/>
+          </svg>
+        </div>
+
+        <!-- Tag -->
+        <span
+          class="inline-block text-xs font-semibold tracking-wide uppercase text-brand-orange bg-[rgba(255,85,51,0.08)] border border-[rgba(255,85,51,0.18)] rounded-full px-3 py-1 mb-4"
+        >
+          Active · Vertical 02
+        </span>
+
+        <h3
+          id="vertical-ai-title"
+          class="text-2xl font-black text-white tracking-tight mb-3"
+        >
+          Slixk AI
+        </h3>
+
+        <p class="text-[rgba(245,245,245,0.55)] leading-relaxed mb-6">
+          Intelligent automation tools for creators and business operators. From content
+          engines to smart workflow automation — AI that ships output, not just output ideas.
+        </p>
+
+        <!-- Feature list -->
+        <ul class="space-y-2.5 mb-8" aria-label="Slixk AI features">
+          {[
+            'Autonomous content generation engine',
+            'Multi-model workflow orchestration',
+            'Business process automation',
+            'Creator monetization tools',
+          ].map((feature) => (
+            <li class="flex items-start gap-2.5 text-sm text-[rgba(245,245,245,0.65)]">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" class="shrink-0 mt-0.5" aria-hidden="true">
+                <circle cx="8" cy="8" r="7" stroke="rgba(255,85,51,0.4)" stroke-width="1"/>
+                <path d="M5 8l2 2 4-4" stroke="#FF5533" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              {feature}
+            </li>
+          ))}
+        </ul>
+
+        <a
+          href="/pricing"
+          class="inline-flex items-center gap-1.5 text-sm font-semibold text-brand-orange hover:text-white transition-colors duration-160"
+          aria-label="View Slixk AI pricing"
+        >
+          View Pricing
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+            <path d="M2.5 7h9M8 3.5L11.5 7 8 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </article>
+
+    </div>
+  </div>
+</section>

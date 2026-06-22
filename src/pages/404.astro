@@ -1,0 +1,57 @@
+---
+import Layout from '@/layouts/Layout.astro'
+import Footer from '@/components/Footer.astro'
+---
+
+<Layout
+  title="404 — Page Not Found · Slixk Corporation"
+  description="This page doesn't exist. Head back to Slixk Corporation."
+>
+  <section class="min-h-[calc(100vh-64px)] flex items-center justify-center px-8 pt-nav">
+    <div class="text-center max-w-[480px]">
+
+      <!-- 404 numeral -->
+      <div
+        class="text-[clamp(6rem,18vw,10rem)] font-black leading-none tracking-[-0.04em] text-transparent bg-clip-text mb-8 select-none"
+        style="background-image: linear-gradient(135deg, rgba(21,117,255,0.80) 0%, rgba(21,117,255,0.20) 100%)"
+        aria-hidden="true"
+      >
+        404
+      </div>
+
+      <p class="text-xs font-bold tracking-label uppercase text-brand-blue mb-3">
+        Page Not Found
+      </p>
+
+      <h1 class="text-[clamp(1.5rem,4vw,2.25rem)] font-black text-white tracking-tight leading-[1.1] mb-4">
+        Nothing here.
+      </h1>
+
+      <p class="text-[rgba(245,245,245,0.50)] leading-relaxed mb-10">
+        The page you're looking for doesn't exist — or it moved. Either way, let's
+        get you back somewhere useful.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="/"
+          class="inline-flex items-center gap-2 text-base font-semibold text-white bg-brand-blue px-6 py-3 rounded-lg transition-all duration-160 ease-out-expo hover:bg-[#2280ff] hover:shadow-[0_0_28px_rgba(21,117,255,0.35)] hover:-translate-y-0.5 active:translate-y-0"
+        >
+          Back to Home
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 8h12M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <a
+          href="/pricing"
+          class="inline-flex items-center gap-2 text-base font-semibold text-[rgba(245,245,245,0.60)] px-6 py-3 rounded-lg border border-[rgba(245,245,245,0.10)] transition-all duration-160 ease-out-expo hover:bg-[rgba(245,245,245,0.06)] hover:text-brand-off-white hover:border-[rgba(245,245,245,0.20)] hover:-translate-y-0.5 active:translate-y-0"
+        >
+          View Pricing
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <Footer />
+</Layout>
